@@ -1,0 +1,3496 @@
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@100..900&display=swap");
+
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 78px;
+}
+body {
+  margin: 0;
+  background: #050607;
+  color: #f5f5f5;
+  font-family: "Archivo", Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+.header {
+  height: 78px;
+  padding: 0 42px;
+  display: flex;
+  align-items: center;
+  gap: 54px;
+  background: #07090a;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.logo {
+  width: 104px;
+  text-decoration: none;
+  color: #ef1420;
+  font-weight: 950;
+  line-height: 0.72;
+  display: block;
+  letter-spacing: -2px;
+}
+.logo img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.logo span {
+  font-size: 23px;
+  display: block;
+}
+.logo strong {
+  font-size: 29px;
+  display: block;
+}
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  height: 100%;
+  flex: 1;
+}
+.nav a {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  color: #ddd;
+  text-decoration: none;
+  font-size: 14px;
+  position: relative;
+  white-space: nowrap;
+}
+.nav a.active {
+  color: #fff;
+}
+.nav a.active:after {
+  content: "";
+  position: absolute;
+  bottom: 17px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #f31520;
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.search {
+  background: none;
+  border: 0;
+  color: #fff;
+  font-size: 31px;
+  width: 35px;
+  cursor: pointer;
+}
+.btn {
+  border-radius: 6px;
+  height: 40px;
+  padding: 0 21px;
+  font-size: 14px;
+  color: #fff;
+  background: transparent;
+  border: 1px solid #565656;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+.btn.red {
+  background: #ce001b;
+  border-color: #ce001b;
+  font-weight: 700;
+}
+.large {
+  height: 48px;
+  padding: 0 27px;
+  font-size: 15px;
+}
+.small {
+  height: 34px;
+  padding: 0 14px;
+  font-size: 12px;
+}
+.hero {
+  height: 560px;
+  margin: 6px 28px 20px;
+  border: 1px solid #555;
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  background: #111;
+}
+.slides,
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 1;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(100%, 0, 0) scale(1);
+  will-change: transform;
+  z-index: 1;
+}
+
+.slide.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.slide.leaving {
+  visibility: visible;
+  pointer-events: none;
+  z-index: 3;
+}
+.hero-image {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.hero-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.9) 0%,
+      rgba(0, 0, 0, 0.65) 30%,
+      rgba(0, 0, 0, 0.05) 72%
+    ),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.55), transparent 48%);
+}
+.hero-copy {
+  position: absolute;
+  left: 70px;
+  top: 180px;
+  z-index: 2;
+  max-width: 530px;
+}
+.film-title {
+  font-size: 68px;
+  line-height: 0.82;
+  font-weight: 950;
+  letter-spacing: -4px;
+}
+.film-title span {
+  font-size: 50px;
+}
+.film-tag {
+  font-size: 11px;
+  letter-spacing: 5px;
+  margin-top: 15px;
+  color: #ff202b;
+}
+.tagline {
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 2px;
+  margin: 10px 0;
+  height: 26px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.metadata {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+.metadata em {
+  height: 17px;
+  width: 1px;
+  background: #777;
+}
+.metadata b {
+  background: #ef1721;
+  border-radius: 4px;
+  padding: 5px 8px;
+}
+.hero-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 23px;
+}
+.slider-arrow {
+  position: absolute;
+  z-index: 5;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid #555;
+  background: rgba(0, 0, 0, 0.72);
+  color: #fff;
+  font-size: 31px;
+  line-height: 30px;
+  cursor: pointer;
+}
+.prev {
+  left: -1px;
+}
+.next {
+  right: -1px;
+}
+.indicators {
+  position: absolute;
+  z-index: 6;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+.dot {
+  border: 0;
+  padding: 0;
+  width: 29px;
+  height: 5px;
+  border-radius: 5px;
+  background: #777;
+  cursor: pointer;
+}
+.dot.active {
+  background: #777;
+}
+.apps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 0 30px 18px;
+}
+.app {
+  height: 224px;
+  border-radius: 13px;
+  border: 1px solid;
+  display: flex;
+  align-items: center;
+  padding: 22px 38px;
+  gap: 30px;
+  overflow: hidden;
+}
+.app.android {
+  border-color: #4e9d3b;
+  background: radial-gradient(circle at 8% 75%, #163b16, #09100a 60%);
+}
+.app.ios {
+  border-color: #2676d8;
+  background: radial-gradient(circle at 8% 75%, #172d58, #090d15 60%);
+}
+.app > img {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  flex: none;
+}
+.app label {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+.android label {
+  color: #54df48;
+}
+.ios label {
+  color: #48a7ff;
+}
+.app h2 {
+  font-size: 21px;
+  line-height: 1.18;
+  margin: 9px 0;
+}
+.app p {
+  color: #bbb;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+}
+.store {
+  margin-top: 9px;
+  background: #030303;
+  border: 1px solid #777;
+  border-radius: 6px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 13px;
+  font-size: 20px;
+  cursor: pointer;
+}
+.store-icon {
+  width: 23px;
+  height: 23px;
+  flex: 0 0 23px;
+  display: block;
+  object-fit: contain;
+}
+
+.google-play-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.apple-store-icon {
+  width: 23px;
+  height: 23px;
+}
+
+.store span {
+  font-size: 9px;
+  text-align: left;
+  line-height: 1.1;
+}
+.store strong {
+  font-size: 17px;
+}
+.merch {
+  margin: 0 30px 18px;
+  border: 1px solid #353535;
+  border-radius: 13px;
+  background: #090a0b;
+  padding: 15px;
+}
+.section-title {
+  height: 31px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.section-title h2 {
+  font-size: 19px;
+  margin: 0;
+}
+.section-title a {
+  color: #ddd;
+  text-decoration: none;
+  font-size: 13px;
+}
+.merch-row {
+  display: grid;
+  grid-template-columns: 1.65fr repeat(5, 1fr);
+  gap: 10px;
+}
+.feature-product,
+.product {
+  height: 195px;
+  border: 1px solid #303030;
+  border-radius: 8px;
+  background: #111;
+  overflow: hidden;
+}
+.feature-product {
+  display: flex;
+  padding: 16px;
+  background: radial-gradient(circle at 75% 50%, #4a100e, #120909 70%);
+}
+.feature-product h2 {
+  font-size: 18px;
+  line-height: 1.12;
+  margin: 0 0 10px;
+}
+.feature-product p {
+  font-size: 11px;
+  color: #ccc;
+  line-height: 1.4;
+}
+.feature-product img {
+  width: 70%;
+  object-fit: cover;
+  object-position: center;
+}
+.product {
+  padding: 8px;
+}
+.product img {
+  width: 100%;
+  height: 137px;
+  display: block;
+  object-fit: cover;
+  border-radius: 5px;
+  background: #191919;
+}
+.product h3 {
+  font-size: 11px;
+  margin: 8px 0 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.product p {
+  font-size: 12px;
+  margin: 0;
+  color: #ddd;
+}
+.benefits {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 19px 48px;
+  border-top: 1px solid #252525;
+  border-bottom: 1px solid #252525;
+}
+.benefits div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  border-right: 1px solid #444;
+}
+.benefits div:last-child {
+  border: 0;
+}
+.benefit-icon {
+  width: 43px;
+  height: 43px;
+  border: 1px solid #666;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+}
+.benefits p {
+  font-size: 12px;
+  line-height: 1.4;
+  color: #ddd;
+}
+footer {
+  background: #070809;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 0.7fr 0.8fr 0.8fr 1.45fr;
+  gap: 34px;
+  padding: 35px 52px;
+}
+.footer-grid h4 {
+  font-size: 13px;
+  margin: 0 0 16px;
+}
+.footer-grid a:not(.logo) {
+  display: block;
+  color: #aaa;
+  text-decoration: none;
+  font-size: 12px;
+  margin-bottom: 11px;
+}
+.footer-grid p {
+  color: #aaa;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.footer-logo {
+  margin-bottom: 18px;
+}
+.social {
+  margin-top: 20px;
+  font-size: 18px;
+}
+.email {
+  height: 41px;
+  border: 1px solid #333;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #777;
+  font-size: 12px;
+  padding-left: 13px;
+  overflow: hidden;
+}
+.email button {
+  height: 100%;
+  width: 46px;
+  border: 0;
+  background: #ce001b;
+  color: #fff;
+  font-size: 22px;
+}
+.footer-bottom {
+  border-top: 1px solid #252525;
+  padding: 18px 52px;
+  display: flex;
+  justify-content: space-between;
+  color: #888;
+  font-size: 11px;
+}
+@media (max-width: 950px) {
+  .header {
+    padding: 0 20px;
+    gap: 25px;
+  }
+  .nav {
+    gap: 17px;
+  }
+  .nav a:nth-child(n + 5) {
+    display: none;
+  }
+  .hero {
+    margin-left: 15px;
+    margin-right: 15px;
+    height: 510px;
+  }
+  .hero-copy {
+    left: 25px;
+    top: 90px;
+  }
+  .apps {
+    grid-template-columns: 1fr;
+    margin-left: 15px;
+    margin-right: 15px;
+  }
+  .merch {
+    margin-left: 15px;
+    margin-right: 15px;
+    overflow-x: auto;
+  }
+  .merch-row {
+    width: max-content;
+    display: flex;
+  }
+  .feature-product,
+  .product {
+    width: 190px;
+  }
+  .benefits {
+    grid-template-columns: 1fr 1fr;
+    padding: 15px;
+  }
+  .benefits div {
+    padding: 10px;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    padding: 30px;
+  }
+  .newsletter {
+    grid-column: 1/-1;
+  }
+  .footer-bottom {
+    padding: 18px;
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+@media (max-width: 600px) {
+  .header {
+    height: 65px;
+  }
+  .nav {
+    display: none;
+  }
+  .header-actions {
+    margin-left: auto;
+  }
+  .header-actions .outline,
+  .header-actions .red {
+    display: none;
+  }
+  .hero {
+    height: 460px;
+  }
+  .hero-copy {
+    top: 65px;
+  }
+  .film-title {
+    font-size: 48px;
+  }
+  .film-title span {
+    font-size: 36px;
+  }
+  .tagline {
+    font-size: 13px;
+  }
+  .app {
+    height: auto;
+    min-height: 210px;
+    padding: 18px;
+  }
+  .app > img {
+    width: 105px;
+    height: 105px;
+  }
+  .app h2 {
+    font-size: 17px;
+  }
+  .app p {
+    font-size: 11px;
+  }
+  .apps {
+    grid-template-columns: 1fr;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .newsletter {
+    grid-column: auto;
+  }
+}
+
+/* Red hover layer */
+.app::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  /* background: #ce001b; */
+  opacity: 0.72;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Keep all existing card content above the hover layer */
+.app > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Smooth zoom of the existing 3D app icon */
+.app > img {
+  transition:
+    transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.45s ease;
+  transform-origin: center center;
+}
+
+/* Hover state */
+.app:hover {
+  background: rgba(206, 0, 27, 0.72);
+  border-color: #ff4b53;
+  box-shadow: 0 18px 45px rgba(206, 0, 27, 0.28);
+}
+
+.app:hover::before {
+  opacity: 1;
+}
+
+/* Smooth 3D icon zoom */
+.app:hover > img {
+  transform: scale(1.14);
+  filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.35));
+}
+
+/* White text on red hover */
+.app:hover label,
+.app:hover h2,
+.app:hover p {
+  color: #ffffff;
+}
+
+/* Merchandise item zoom */
+.merch-page .feature-product,
+.merch-page .product {
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.merch-page .feature-product:hover,
+.merch-page .product:hover {
+  transform: scale(1.035);
+  border-color: #777;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
+  position: relative;
+  z-index: 2;
+}
+
+.merch-page .product img,
+.merch-page .feature-product img {
+  transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.merch-page .product:hover img,
+.merch-page .feature-product:hover img {
+  transform: scale(1.08);
+}
+
+/* Merchandise arrows */
+.merch-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+
+  width: 36px;
+  height: 36px;
+
+  border-radius: 50%;
+  border: 1px solid #666;
+
+  background: rgba(0, 0, 0, 0.78);
+  color: #fff;
+
+  font-size: 28px;
+  line-height: 28px;
+
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.merch-arrow:hover {
+  background: rgba(206, 0, 27, 0.9);
+  border-color: #ce001b;
+}
+
+.merch-prev {
+  left: 8px;
+}
+
+.merch-next {
+  right: 8px;
+}
+
+/* Merchandise pagination */
+.merch-pagination {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  display: flex;
+  gap: 8px;
+}
+
+.merch-dot {
+  width: 28px;
+  height: 4px;
+
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+
+  background: #666;
+  cursor: pointer;
+
+  transition:
+    background 0.3s ease,
+    width 0.3s ease;
+}
+
+.merch-dot.active {
+  width: 38px;
+  background: #ce001b;
+}
+
+/* Keep mobile merchandise carousel clean */
+@media (max-width: 950px) {
+  .merch-carousel {
+    overflow: hidden;
+  }
+
+  .merch-page {
+    display: flex;
+    width: 50%;
+    flex: 0 0 50%;
+    gap: 10px;
+  }
+
+  .merch-page .feature-product,
+  .merch-page .product {
+    width: 190px;
+    min-width: 190px;
+  }
+}
+
+/* Final Android / Apple hover */
+.app {
+  position: relative;
+  overflow: hidden;
+  transition: background 0.45s ease;
+}
+
+.app.android {
+  background: radial-gradient(circle at 8% 75%, #163b16, #09100a 60%);
+  border-color: #4e9d3b;
+}
+
+.app.ios {
+  background: radial-gradient(circle at 8% 75%, #172d58, #090d15 60%);
+  border-color: #2676d8;
+}
+
+/* Green / blue hover backgrounds; preserve the existing device zoom effect */
+.app.android:hover {
+  background:
+    linear-gradient(rgba(34, 139, 34, 0.32), rgba(34, 139, 34, 0.32)),
+    radial-gradient(circle at 8% 75%, #163b16, #09100a 60%);
+}
+
+.app.ios:hover {
+  background:
+    linear-gradient(rgba(30, 102, 255, 0.32), rgba(30, 102, 255, 0.32)),
+    radial-gradient(circle at 8% 75%, #172d58, #090d15 60%);
+}
+
+/* No icon/text/size changes on app-card hover */
+.app:hover {
+  box-shadow: none;
+}
+
+/* Final merchandise layout */
+.merch-layout {
+  display: grid;
+  grid-template-columns: 1.65fr 3fr;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.merch-feature-fixed {
+  min-width: 0;
+}
+
+/* Feature card stays fixed; hover only zooms it */
+.merch-feature-fixed .feature-product {
+  height: 400px;
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.merch-feature-fixed .feature-product:hover {
+  transform: scale(1.035);
+  border-color: #777;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
+  position: relative;
+  z-index: 2;
+}
+
+.merch-feature-fixed .feature-product img {
+  transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.merch-feature-fixed .feature-product:hover img {
+  transform: scale(1.08);
+}
+
+/* Product-only carousel */
+.merch-products-carousel {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.merch-products-viewport {
+  width: 100%;
+  height: 400px;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.merch-products-track {
+  display: flex;
+  width: 200%;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.merch-product-page {
+  width: 50%;
+  min-width: 50%;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(2, 195px);
+  gap: 10px;
+}
+
+.merch-product-page .product {
+  height: 195px;
+  min-width: 0;
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.merch-product-page .product:hover {
+  transform: scale(1.035);
+  border-color: #777;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
+  position: relative;
+  z-index: 2;
+}
+
+.merch-product-page .product img {
+  transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.merch-product-page .product:hover img {
+  transform: scale(1.08);
+}
+
+/* Left/right controls */
+.merch-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #666;
+  background: rgba(0, 0, 0, 0.78);
+  color: #fff;
+  font-size: 28px;
+  line-height: 28px;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.merch-arrow:hover {
+  background: rgba(206, 0, 27, 0.75);
+  border-color: #ce001b;
+}
+
+.merch-prev {
+  left: 7px;
+}
+.merch-next {
+  right: 7px;
+}
+
+@media (max-width: 950px) {
+ .merch-layout {
+    display: block;
+  }
+
+  .merch-feature-fixed {
+    margin-bottom: 10px;
+  }
+
+  .merch-feature-fixed .feature-product {
+    height: 195px;
+  }
+
+  .merch-products-viewport {
+    height: 195px;
+  }
+
+  .merch-product-page {
+    display: flex;
+    gap: 10px;
+  }
+
+  .merch-product-page .product {
+    width: 190px;
+    min-width: 190px;
+  }
+}
+
+/* Original movie logo artwork — preserves the existing movie-title position */
+.film-title.movie-logo {
+  width: 470px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  letter-spacing: 0;
+}
+
+.film-title.movie-logo img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 120px;
+  height: auto;
+  object-fit: contain;
+  object-position: left center;
+}
+
+@media (max-width: 600px) {
+  .film-title.movie-logo {
+    width: 350px;
+    height: 88px;
+  }
+
+  .film-title.movie-logo img {
+    max-height: 88px;
+  }
+}
+
+/* Focus treatment: a softened glass halo sits behind the sharp phone artwork. */
+.app-mockup-stage {
+  position: absolute !important;
+  z-index: 2 !important;
+  top: 50%;
+  right: 18px;
+  width: 300px;
+  height: 260px;
+  isolation: isolate;
+  transform: translateY(-50%);
+  transform-origin: center;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.app-mockup-stage::before {
+  content: "";
+  position: absolute;
+  inset: 13% 2%;
+  z-index: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    rgba(255, 255, 255, 0.18),
+    rgba(255, 255, 255, 0) 68%
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  filter: blur(14px);
+  opacity: 0.72;
+  transform: scale(0.9);
+  transition:
+    filter 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.8s ease,
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.app-mockup-stage .app-mockup {
+  position: relative !important;
+  inset: auto !important;
+  z-index: 1 !important;
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  object-position: center !important;
+  transform: none !important;
+  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.38)) contrast(1.04)
+    saturate(1.08);
+  transition:
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.app-mockup-stage:hover {
+  transform: translateY(-50%) scale(1.04);
+}
+
+.app-mockup-stage:hover::before {
+  filter: blur(22px);
+  opacity: 0.95;
+  transform: scale(1.13);
+}
+
+.app-mockup-stage:hover .app-mockup {
+  transform: scale(1.14) !important;
+  filter: drop-shadow(0 24px 24px rgba(0, 0, 0, 0.48)) contrast(1.08)
+    saturate(1.13);
+}
+
+@media (max-width: 950px) and (min-width: 601px) {
+  .app-mockup-stage {
+    width: 225px;
+    height: 220px;
+    right: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .app-mockup-stage {
+    top: auto;
+    right: 10px;
+    bottom: -12px;
+    width: 230px;
+    height: 205px;
+    transform: none;
+  }
+
+  .app-mockup-stage:hover {
+    transform: translateY(-8px) scale(1.04);
+  }
+}
+
+/* One shared content width keeps every desktop section aligned and prevents
+   the hero artwork from ending before the edge of its own frame. */
+:root {
+  --site-max-width: 1600px;
+  --site-gutter: 30px;
+}
+
+.site-container,
+.hero,
+.apps,
+.merch,
+.benefits,
+.footer-grid,
+.footer-bottom {
+  width: min(calc(100% - (var(--site-gutter) * 2)), var(--site-max-width));
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.header {
+  display: block;
+  padding: 0;
+}
+
+.header-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 54px;
+}
+
+.hero {
+  height: 540px;
+  margin-top: 6px;
+  margin-bottom: 20px;
+}
+
+/* The artwork always fills the hero frame rather than retaining its natural
+   image width, which was the source of the empty area on wide displays. */
+.slide > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+.apps,
+.merch {
+  margin-bottom: 18px;
+}
+
+.benefits {
+  padding: 19px 48px;
+}
+
+.footer-grid {
+  padding: 35px 52px;
+}
+
+.footer-bottom {
+  padding: 18px 52px;
+}
+
+@media (max-width: 950px) {
+  :root {
+    --site-gutter: 15px;
+  }
+  .header-inner {
+    gap: 25px;
+  }
+  .hero {
+    height: 510px;
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --site-gutter: 15px;
+  }
+  .hero {
+    height: 460px;
+  }
+}
+
+/* App showcase mockups: store badge, existing copy, then the supplied phone artwork. */
+.app {
+  padding-right: 300px;
+}
+
+.app-store-badge {
+  flex: none;
+}
+
+.app-content {
+  min-width: 0;
+}
+
+.app-mockup {
+  position: absolute !important;
+  z-index: 2 !important;
+  right: 18px;
+  top: 50%;
+  width: 280px !important;
+  height: 300px !important;
+  object-fit: contain !important;
+  object-position: right center;
+  cursor: pointer;
+  transform-origin: center center;
+  transform: translateY(-50%);
+  transition:
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* A slow, gentle lift and tilt keeps the device movement polished. */
+.app-mockup:hover {
+  transform: translateY(calc(-50% - 10px)) rotate(-1.5deg) scale(1.055) !important;
+  filter: drop-shadow(0 20px 20px rgba(0, 0, 0, 0.42));
+}
+
+/* Keep the card's existing icon-hover rule from affecting the new mockup. */
+.app:hover > .app-mockup {
+  transform: translateY(-50%);
+  filter: none;
+}
+
+.app:hover > .app-mockup:hover {
+  transform: translateY(calc(-50% - 10px)) rotate(-1.5deg) scale(1.055) !important;
+  filter: drop-shadow(0 20px 20px rgba(0, 0, 0, 0.42));
+}
+
+@media (max-width: 950px) and (min-width: 601px) {
+  .app {
+    padding-right: 185px;
+    gap: 20px;
+  }
+  .app > .app-store-badge {
+    width: 118px;
+    height: 118px;
+  }
+  .app-mockup {
+    width: 205px !important;
+    height: 230px !important;
+    right: 10px;
+  }
+}
+
+@media (max-width: 1350px) and (min-width: 951px) {
+  .apps {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .app {
+    min-height: 340px;
+    padding: 18px 18px 150px;
+    gap: 18px;
+  }
+
+  .app-mockup {
+    top: auto;
+    width: 215px !important;
+    height: 210px !important;
+    right: 10px;
+    bottom: -12px;
+    transform: none;
+  }
+
+  .app:hover > .app-mockup {
+    transform: none;
+  }
+  .app-mockup:hover,
+  .app:hover > .app-mockup:hover {
+    transform: translateY(-10px) rotate(-1.5deg) scale(1.055) !important;
+  }
+}
+
+/* Hero carousel controls: arrow heads only, with directional hover movement. */
+.slider-arrow {
+  width: 48px;
+  height: 56px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: rgba(255,255,255,.88);
+  font-size: 46px;
+  line-height: 1;
+  transition: color .3s ease, transform .45s cubic-bezier(.16,1,.3,1), text-shadow .3s ease;
+}
+
+.slider-arrow:hover {
+  color: #ce001b;
+  text-shadow: 0 0 18px rgba(206,0,27,.45);
+}
+
+.slider-arrow.prev:hover { transform: translateY(-50%) translateX(-5px) scale(1.12); }
+.slider-arrow.next:hover { transform: translateY(-50%) translateX(5px) scale(1.12); }
+
+/* Watch Trailer stays outlined until it is intentionally hovered. */
+.hero-buttons .trailer {
+  background: transparent;
+  border-color: #ce001b;
+  color: #fff;
+  transition: background-color .3s ease, border-color .3s ease, transform .3s ease, box-shadow .3s ease;
+}
+
+.hero-buttons .trailer:hover {
+  background: #ce001b;
+  border-color: #ce001b;
+}
+
+/* Final hero-control interaction: arrows only scale; trailer remains red. */
+.slider-arrow:hover {
+  color: rgba(255,255,255,.88);
+  text-shadow: none;
+}
+
+.slider-arrow.prev:hover { transform: translateY(-50%) scale(1.55); }
+.slider-arrow.next:hover { transform: translateY(-50%) scale(1.55); }
+
+.hero-buttons .trailer {
+  background: #ce001b;
+  color: #fff;
+}
+
+.hero-buttons .trailer:hover {
+  background: #fff;
+  border-color: #fff;
+  color: #000;
+}
+
+
+/* =========================================================
+   BENEFITS SECTION — HOVER EFFECT
+   ========================================================= */
+
+.benefit-icon {
+  transition:
+    color 0.35s ease,
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    transform 0.35s ease;
+}
+
+.benefit-icon:hover {
+  color: #ce001b;
+  background-color: rgba(206, 0, 27, 0.08);
+  border-color: #ce001b;
+  transform: translateY(-3px);
+}
+
+.benefit-icon:hover svg,
+.benefit-icon:hover svg path,
+.benefit-icon:hover svg rect,
+.benefit-icon:hover svg circle,
+.benefit-icon:hover svg polygon,
+.benefit-icon:hover svg line {
+  fill: #ce001b;
+  stroke: #ce001b;
+  color: #ce001b;
+}
+
+
+/* Benefits statistics */
+.benefit-stat {
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+}
+
+.benefit-stat > div {
+  border: 0 !important;
+  display: block !important;
+}
+
+.benefit-stat .benefit-icon {
+  flex: 0 0 43px;
+}
+
+.benefit-stat .counter {
+  display: block;
+  font-size: 22px;
+  line-height: 1.05;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 5px;
+}
+
+.benefit-stat p {
+  margin: 0;
+  line-height: 1.35;
+}
+
+@media (max-width: 700px) {
+  .benefit-stat .counter {
+    font-size: 19px;
+  }
+}
+
+
+
+
+
+/* Smooth cinematic artwork zoom while the slide is active */
+.slide.active > img {
+  animation: sirasaHeroZoom 5s ease-out forwards;
+  transform-origin: center center;
+}
+
+@keyframes sirasaHeroZoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.035); }
+}
+
+.sample-title {
+  line-height: 0.82;
+  letter-spacing: -3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide,
+  .slide.active,
+  .slide.leaving {
+    transition: none !important;
+  }
+  .slide.active > img {
+    animation: none !important;
+  }
+}
+
+/* Carousel transition is horizontal only; no dissolve/fade. */
+.slide,
+.slide.active,
+.slide.leaving {
+  opacity: 1 !important;
+}
+
+
+/* =========================================================
+   FINAL HERO CAROUSEL — SMOOTH LEFT SLIDE
+   ========================================================= */
+
+.slide {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  opacity: 1 !important;
+  pointer-events: none;
+  transform: translate3d(100%, 0, 0);
+  will-change: transform;
+  z-index: 1;
+}
+
+.slide.active {
+  visibility: visible;
+  opacity: 1 !important;
+  pointer-events: auto;
+}
+
+.slide.leaving {
+  visibility: visible;
+  opacity: 1 !important;
+  pointer-events: none;
+}
+
+/* Active item is a grey loading track; red fill is driven by JS. */
+.dot {
+  position: relative;
+  display: block;
+  width: 7px !important;
+  min-width: 7px !important;
+  height: 7px !important;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  box-sizing: border-box;
+  background: rgba(206, 0, 27, 0.55);
+  opacity: 0.75;
+  cursor: pointer;
+  transition:
+    width 0.35s cubic-bezier(.22,1,.36,1),
+    background-color 0.35s ease;
+}
+
+.dot.active {
+  width: 44px !important;
+  min-width: 44px !important;
+  background: rgba(120, 120, 120, 0.72);
+  opacity: 0.88;
+}
+
+.dot.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--progress, 0%);
+  border-radius: inherit;
+  background: #ce001b;
+  pointer-events: none;
+}
+
+/* Keep the subtle banner zoom separate from the horizontal slide. */
+.slide.active > img {
+  animation: sirasaHeroZoom 5s ease-out forwards;
+  transform-origin: center center;
+}
+
+@keyframes sirasaHeroZoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.035); }
+}
+
+
+/* =========================================================
+   FINAL HERO CAROUSEL — INITIAL LOAD + LEFT SLIDE
+   ========================================================= */
+
+.slide {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  opacity: 1 !important;
+  pointer-events: none;
+  transform: translate3d(100%, 0, 0);
+  will-change: transform;
+  z-index: 1;
+}
+
+.slide.active {
+  visibility: visible;
+  opacity: 1 !important;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.slide.leaving {
+  visibility: visible;
+  opacity: 1 !important;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* No dissolve/fade. The only carousel movement is horizontal transform. */
+.slide,
+.slide.active,
+.slide.leaving {
+  opacity: 1 !important;
+}
+
+/* Active pagination: grey track with red progress fill. */
+.dot {
+  position: relative;
+  width: 7px !important;
+  min-width: 7px !important;
+  height: 7px !important;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(206, 0, 27, 0.55);
+  opacity: 0.75;
+  box-sizing: border-box;
+  transition:
+    width 0.3s cubic-bezier(.22,1,.36,1),
+    background-color 0.3s ease;
+}
+
+.dot.active {
+  width: 44px !important;
+  min-width: 44px !important;
+  background: rgba(120,120,120,0.72);
+  opacity: 0.88;
+}
+
+.dot.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--progress, 0%);
+  height: 100%;
+  border-radius: inherit;
+  background: #ce001b;
+  pointer-events: none;
+}
+
+
+/* Final carousel state: initial banner is stationary; movement is JS-controlled. */
+.slide {
+  opacity: 1 !important;
+  will-change: transform;
+}
+
+.slide.active {
+  opacity: 1 !important;
+}
+
+.slide.leaving {
+  opacity: 1 !important;
+}
+
+
+/* FIX: the carousel wrapper itself must NEVER be translated or hidden.
+   Only individual .slide elements are moved by the carousel JavaScript. */
+.hero > .slides {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  transform: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  overflow: hidden !important;
+}
+
+/* =========================================================
+   FINAL PAGINATION STYLE
+   Right aligned • active loading bar • inactive white dots
+   ========================================================= */
+.hero .indicators {
+  position: absolute;
+  z-index: 20;
+  left: auto;
+  right: 28px;
+  bottom: 20px;
+  transform: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  width: auto;
+  margin: 0;
+}
+
+.hero .indicators .dot {
+  position: relative;
+  flex: 0 0 7px;
+  width: 7px !important;
+  min-width: 7px !important;
+  height: 7px !important;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.34) !important;
+  opacity: 1;
+  cursor: pointer;
+  transition:
+    width 0.35s cubic-bezier(.22, 1, .36, 1),
+    flex-basis 0.35s cubic-bezier(.22, 1, .36, 1),
+    background-color 0.25s ease;
+}
+
+/* Only the active pagination item becomes a loading bar. */
+.hero .indicators .dot.active {
+  flex-basis: 44px;
+  width: 44px !important;
+  min-width: 44px !important;
+  height: 7px !important;
+  background: rgba(128, 128, 128, 0.72) !important;
+  opacity: 1;
+}
+
+/* Red loading fill is driven by the existing --progress JS value. */
+.hero .indicators .dot.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--progress, 0%);
+  border-radius: inherit;
+  background: #ce001b !important;
+  opacity: 1;
+  pointer-events: none;
+  transform: translateZ(0);
+}
+
+/* Inactive pagination items remain small white dots. */
+.hero .indicators .dot:not(.active)::after {
+  content: none;
+}
+
+@media (max-width: 600px) {
+  .hero .indicators {
+    right: 18px;
+    bottom: 16px;
+    gap: 7px;
+  }
+
+  .hero .indicators .dot.active {
+    flex-basis: 36px;
+    width: 36px !important;
+    min-width: 36px !important;
+  }
+}
+
+
+/* =========================================================
+   MERCHANDISE — TWO INDEPENDENT DRAGGABLE CAROUSEL ROWS
+   ========================================================= */
+
+.merch-products-carousel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  min-width: 0;
+}
+
+.merch-carousel-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+.merch-carousel-row .products-viewport {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+
+.merch-carousel-row .products-viewport.is-dragging {
+  cursor: grabbing;
+}
+
+.merch-carousel-row .products {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 16px;
+  width: max-content;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+.merch-carousel-row .product {
+  flex: 0 0 180px;
+  min-width: 180px;
+}
+
+.merch-carousel-row .merch-arrow {
+  position: relative;
+  flex: 0 0 auto;
+  z-index: 5;
+}
+
+/* Each row has its own controls. */
+.merch-prev-1,
+.merch-prev-2 {
+  order: 0;
+}
+
+.merch-next-1,
+.merch-next-2 {
+  order: 2;
+}
+
+@media (max-width: 900px) {
+  .merch-carousel-row .product {
+    flex-basis: 155px;
+    min-width: 155px;
+  }
+}
+
+@media (max-width: 600px) {
+  .merch-carousel-row .product {
+    flex-basis: 135px;
+    min-width: 135px;
+  }
+
+  .merch-products-carousel {
+    gap: 14px;
+  }
+}
+
+/* =========================================================
+   MERCHANDISE REFERENCE LAYOUT — two compact independent rows
+   ========================================================= */
+.merch {
+  margin: 0 15px 18px;
+  padding: 15px;
+  border: 1px solid #2f3031;
+  border-radius: 14px;
+  background: #080a0b;
+}
+
+.merch .section-title {
+  height: 42px;
+  align-items: center;
+}
+
+.merch .section-title h2 {
+  font-size: 22px;
+  line-height: 1;
+  letter-spacing: -0.35px;
+}
+
+.merch .section-title a {
+  font-size: 14px;
+  color: #e2e2e2;
+}
+
+.merch-layout {
+  display: grid;
+  grid-template-columns: minmax(520px, 34%) minmax(0, 1fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.feature-product {
+  position: relative;
+  min-width: 0;
+  height: 506px !important;
+  padding: 22px 18px !important;
+  border-radius: 9px;
+  border: 1px solid #303234;
+  background: radial-gradient(circle at 74% 50%, #3d0c0d 0%, #210607 38%, #100708 72%, #090a0b 100%);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.feature-product .feature-copy {
+  position: relative;
+  z-index: 3;
+  width: 43%;
+  min-width: 205px;
+}
+
+.feature-product h2 {
+  margin: 0 0 18px;
+  font-size: 26px;
+  line-height: 1.04;
+  letter-spacing: -0.5px;
+}
+
+.feature-product p {
+  margin: 0 0 18px;
+  color: #d2d2d2;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.feature-product > img {
+  position: absolute;
+  z-index: 1;
+  top: 2%;
+  right: -1%;
+  width: 69%;
+  height: 96%;
+  object-fit: contain;
+  object-position: center right;
+  mix-blend-mode: multiply;
+  transition: transform 0.5s cubic-bezier(.2,.8,.2,1);
+}
+
+.feature-product:hover > img {
+  transform: scale(1.035);
+}
+
+.merch-products-carousel {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.merch-carousel-row {
+  position: relative;
+  min-width: 0;
+  height: 247px;
+}
+
+.merch-carousel-row .products-viewport {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  border-radius: 8px;
+}
+
+.merch-carousel-row .products-viewport.is-dragging {
+  cursor: grabbing;
+}
+
+.merch-carousel-row .products {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 10px;
+  width: max-content;
+  height: 100%;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+.merch-carousel-row .product {
+  flex: 0 0 var(--merch-card-width, 228px);
+  width: var(--merch-card-width, 228px);
+  height: 228px;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid #303234;
+  border-radius: 9px;
+  background: #111213;
+  overflow: hidden;
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .25s ease, box-shadow .25s ease;
+}
+
+.merch-carousel-row .product:hover {
+  transform: translateY(-2px) scale(1.018);
+  border-color: #555;
+  box-shadow: 0 10px 26px rgba(0,0,0,.34);
+  position: relative;
+  z-index: 2;
+}
+
+.merch-carousel-row .product img {
+  width: 100%;
+  height: 160px;
+  display: block;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 5px;
+  background: #1a1a1b;
+  transition: transform .45s cubic-bezier(.2,.8,.2,1);
+}
+
+.merch-carousel-row .product:hover img {
+  transform: scale(1.055);
+}
+
+.merch-carousel-row .product h3 {
+  margin: 8px 0 3px;
+  font-size: 13px;
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.merch-carousel-row .product p {
+  margin: 0;
+  font-size: 13px;
+  color: #ddd;
+}
+
+.merch-carousel-row .merch-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0 0 3px;
+  border-radius: 50%;
+  border: 1px solid #5c5c5c;
+  background: rgba(0,0,0,.82);
+  color: #fff;
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.merch-carousel-row .merch-arrow:hover {
+  background: rgba(206,0,27,.85);
+  border-color: #ce001b;
+  transform: translateY(-50%) scale(1.04);
+}
+
+.merch-carousel-row .merch-prev { left: -17px; }
+.merch-carousel-row .merch-next { right: -17px; }
+
+@media (max-width: 1400px) {
+ .merch-layout {
+    grid-template-columns: minmax(330px, 1fr) minmax(0, 1.75fr);
+    gap: 22px;
+  }
+  .merch-carousel-row .product {
+    flex-basis: 205px;
+    width: 205px;
+  }
+  .merch-carousel-row .product img { height: 145px; }
+}
+
+@media (max-width: 950px) {
+ .merch-layout { display: block; }
+  .feature-product {
+    height: 300px !important;
+    margin-bottom: 12px;
+  }
+  .feature-product .feature-copy { width: 48%; }
+  .merch-carousel-row { height: 210px; }
+  .merch-carousel-row .product {
+    flex-basis: 190px;
+    width: 190px;
+    height: 198px;
+  }
+  .merch-carousel-row .product img { height: 125px; }
+}
+
+@media (max-width: 600px) {
+  .merch { margin: 0 10px 14px; padding: 12px; }
+  .merch .section-title h2 { font-size: 19px; }
+  .feature-product { height: 260px !important; padding: 18px !important; }
+  .feature-product h2 { font-size: 22px; }
+  .feature-product .feature-copy { min-width: 175px; }
+  .merch-carousel-row { height: 190px; }
+  .merch-carousel-row .product {
+    flex-basis: 160px;
+    width: 160px;
+    height: 180px;
+  }
+  .merch-carousel-row .product img { height: 112px; }
+  .merch-carousel-row .product h3,
+  .merch-carousel-row .product p { font-size: 11px; }
+  .merch-carousel-row .merch-prev { left: -8px; }
+  .merch-carousel-row .merch-next { right: -8px; }
+}
+
+/* Merchandise reference layout — final alignment */
+.merch-layout {
+  display: grid;
+  grid-template-columns: 35.7% minmax(0, 1fr);
+  gap: 3.3%;
+  align-items: start;
+}
+
+.feature-product {
+  position: relative;
+  height: 506px !important;
+  min-width: 0;
+  padding: 22px 20px !important;
+  border-radius: 9px;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(circle at 74% 50%, #3d0c0d 0%, #210607 38%, #100708 72%, #090a0b 100%);
+}
+
+.feature-product .feature-copy {
+  position: relative;
+  z-index: 3;
+  width: 35%;
+  min-width: 205px;
+}
+
+.feature-product > img {
+  position: absolute;
+  z-index: 2;
+  top: 3%;
+  right: 2%;
+  width: 67%;
+  height: 94%;
+  object-fit: contain;
+  object-position: center;
+  mix-blend-mode: normal !important;
+  opacity: 1 !important;
+  transition: transform 0.5s cubic-bezier(.2,.8,.2,1);
+}
+
+.feature-product:hover > img {
+  transform: scale(1.035);
+}
+
+.merch-products-carousel {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.merch-carousel-row {
+  position: relative;
+  min-width: 0;
+  height: 228px;
+}
+
+.merch-carousel-row .products-viewport {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  cursor: grab;
+  border-radius: 8px;
+}
+
+.merch-carousel-row .products {
+  height: 100%;
+  gap: 10px;
+}
+
+.merch-carousel-row .product {
+  flex: 0 0 var(--merch-card-width, 1px);
+  width: var(--merch-card-width, 1px);
+  height: 228px;
+  box-sizing: border-box;
+}
+
+.merch-carousel-row .product img {
+  height: 160px;
+}
+
+.merch-carousel-row .merch-arrow {
+  top: 50%;
+  width: 40px;
+  height: 40px;
+  z-index: 20;
+}
+
+.merch-carousel-row .merch-prev { left: -20px; }
+.merch-carousel-row .merch-next { right: -20px; }
+
+@media (max-width: 1400px) {
+  .merch-layout {
+    grid-template-columns: 35% minmax(0, 1fr);
+    gap: 3%;
+  }
+  .feature-product { height: 450px !important; }
+  .merch-carousel-row { height: 204px; }
+  .merch-carousel-row .product { height: 204px; }
+  .merch-carousel-row .product img { height: 137px; }
+}
+
+@media (max-width: 950px) {
+  .merch-layout { display: block; }
+  .feature-product {
+    height: 300px !important;
+    margin-bottom: 12px;
+  }
+  .merch-carousel-row { height: 210px; }
+  .merch-carousel-row .product { height: 198px; }
+  .merch-carousel-row .product img { height: 125px; }
+  .merch-carousel-row .merch-prev { left: -8px; }
+  .merch-carousel-row .merch-next { right: -8px; }
+}
+
+@media (max-width: 600px) {
+  .feature-product { height: 260px !important; }
+  .merch-carousel-row { height: 190px; }
+  .merch-carousel-row .product { height: 180px; }
+  .merch-carousel-row .product img { height: 112px; }
+}
+
+/* =========================================================
+   FINAL MERCH DESKTOP ALIGNMENT
+   Keep the merchandise section flush with the page gutters on
+   large screens and place each row's arrows inside the row edges.
+   ========================================================= */
+@media (min-width: 1401px) {
+  /* Keep the merch group on the same fixed/max-width site grid as the
+     hero, apps, benefits and footer on large screens. */
+  .merch {
+    width: min(calc(100% - (var(--site-gutter) * 2)), var(--site-max-width));
+    max-width: var(--site-max-width);
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* Arrow controls sit inside each carousel row instead of outside it. */
+.merch-carousel-row .merch-prev {
+  left: 10px !important;
+}
+
+.merch-carousel-row .merch-next {
+  right: 10px !important;
+}
+
+
+/* Feature product: copy above a larger product image, CTA below. */
+.feature-product {
+  display: grid !important;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-columns: 1fr;
+  align-items: center;
+  justify-items: center;
+  padding: 18px 24px 20px !important;
+}
+
+.feature-product .feature-copy {
+  position: relative !important;
+  z-index: 3;
+  width: 100% !important;
+  min-width: 0 !important;
+  text-align: left;
+  align-self: start;
+}
+
+.feature-product .feature-copy h2 {
+  margin: 0 0 7px;
+  font-size: 24px;
+  line-height: 1.05;
+  letter-spacing: -0.4px;
+}
+
+.feature-product .feature-copy p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.feature-product > img {
+  position: relative !important;
+  z-index: 2;
+  top: auto !important;
+  right: auto !important;
+  width: 86% !important;
+  height: 100% !important;
+  min-height: 0;
+  object-fit: contain !important;
+  object-position: center !important;
+  align-self: center;
+  justify-self: center;
+  mix-blend-mode: normal !important;
+  opacity: 1 !important;
+  transform: none;
+  transition: transform 0.5s cubic-bezier(.2,.8,.2,1);
+}
+
+.feature-product:hover > img {
+  transform: scale(1.045);
+}
+
+.feature-product .feature-shop-btn {
+  position: relative;
+  z-index: 4;
+  justify-self: start;
+  align-self: end;
+  margin: 8px 0 0;
+}
+
+@media (max-width: 1400px) {
+  .feature-product {
+    padding: 16px 20px 18px !important;
+  }
+  .feature-product .feature-copy h2 {
+    font-size: 22px;
+  }
+  .feature-product > img {
+    width: 82% !important;
+  }
+}
+
+@media (max-width: 950px) {
+  .feature-product {
+    display: grid !important;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    height: 300px !important;
+    padding: 15px 18px 16px !important;
+  }
+  .feature-product .feature-copy {
+    width: 100% !important;
+  }
+  .feature-product > img {
+    width: 68% !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .feature-product {
+    height: 260px !important;
+    padding: 14px 16px 15px !important;
+  }
+  .feature-product .feature-copy h2 {
+    font-size: 20px;
+  }
+  .feature-product .feature-copy p {
+    font-size: 11px;
+  }
+  .feature-product > img {
+    width: 64% !important;
+  }
+}
+
+
+/* Final feature-product layout refinement */
+.feature-product {
+  display: grid !important;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  align-items: center;
+  justify-items: center;
+  height: 506px !important;
+  padding: 18px 20px 18px !important;
+  overflow: hidden;
+}
+
+.feature-product .feature-copy {
+  position: relative !important;
+  z-index: 5;
+  width: 100% !important;
+  min-width: 0 !important;
+  text-align: left !important;
+  justify-self: stretch;
+  align-self: start;
+}
+
+.feature-product .feature-copy h2 {
+  margin: 0 0 7px !important;
+  width: 100%;
+  white-space: nowrap;
+  font-size: clamp(18px, 2.05vw, 27px) !important;
+  line-height: 1.05 !important;
+  letter-spacing: -0.5px;
+  text-align: left !important;
+}
+
+.feature-product .feature-copy p {
+  margin: 0 !important;
+  width: 100%;
+  white-space: nowrap;
+  font-size: clamp(10px, 0.9vw, 13px) !important;
+  line-height: 1.3 !important;
+  text-align: left !important;
+}
+
+.feature-product > img {
+  position: relative !important;
+  z-index: 2;
+  inset: auto !important;
+  width: 108% !important;
+  max-width: none !important;
+  height: 100% !important;
+  min-height: 0;
+  object-fit: contain !important;
+  object-position: center !important;
+  mix-blend-mode: normal !important;
+  opacity: 1 !important;
+  align-self: center;
+  justify-self: center;
+  transform: scale(1.08);
+  transform-origin: center center;
+  transition: transform 0.5s cubic-bezier(.2,.8,.2,1);
+}
+
+.feature-product:hover > img {
+  transform: scale(1.125) !important;
+}
+
+.feature-product .feature-shop-btn {
+  position: relative !important;
+  z-index: 6;
+  justify-self: center !important;
+  align-self: end !important;
+  margin: 8px 0 0 !important;
+}
+
+@media (max-width: 1400px) {
+  .feature-product {
+    height: 506px !important;
+    padding: 16px 18px 18px !important;
+  }
+  .feature-product .feature-copy h2 {
+    font-size: clamp(17px, 1.9vw, 24px) !important;
+  }
+  .feature-product > img {
+    width: 106% !important;
+  }
+}
+
+@media (max-width: 950px) {
+  .feature-product {
+    height: 300px !important;
+    padding: 14px 18px 16px !important;
+  }
+  .feature-product .feature-copy h2 {
+    font-size: 20px !important;
+  }
+  .feature-product .feature-copy p {
+    font-size: 11px !important;
+  }
+  .feature-product > img {
+    width: 88% !important;
+    transform: scale(1.04);
+  }
+  .feature-product:hover > img {
+    transform: scale(1.08) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .feature-product {
+    height: 260px !important;
+    padding: 12px 14px 14px !important;
+  }
+  .feature-product .feature-copy h2 {
+    font-size: 18px !important;
+    letter-spacing: -0.35px;
+  }
+  .feature-product .feature-copy p {
+    font-size: 10px !important;
+  }
+  .feature-product > img {
+    width: 78% !important;
+  }
+}
+
+
+/* =========================================================
+   FEATURE PRODUCT — ONE HOUR DISCOUNT TIMER
+   ========================================================= */
+
+.feature-product .discount-timer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  margin: 10px auto 8px;
+  text-align: center;
+}
+
+.feature-product .discount-timer-label {
+  font-size: 10px;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.feature-product .discount-timer-value {
+  font-family: "Archivo", sans-serif;
+  font-size: 22px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================
+   FINAL RESPONSIVE SYSTEM
+   Mobile-first overrides for phones, tablets and large displays.
+   Existing desktop layout and interactions are preserved.
+   ========================================================= */
+
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* Tablet / small laptop */
+@media (max-width: 1100px) {
+  .header-inner {
+    gap: 28px;
+  }
+
+  .nav {
+    gap: 20px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hero-copy {
+    left: 48px;
+    top: 145px;
+    max-width: min(500px, calc(100% - 96px));
+  }
+
+  .film-title.movie-logo {
+    width: min(430px, 100%);
+  }
+
+  .apps {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .app {
+    min-width: 0;
+    padding-left: 24px;
+    padding-right: 235px;
+    gap: 18px;
+  }
+
+  .app > img {
+    width: 105px;
+    height: 105px;
+  }
+
+  .app h2 {
+    font-size: 18px;
+  }
+
+  .app p {
+    font-size: 11px;
+  }
+
+  .app-mockup-stage {
+    width: 205px;
+    height: 210px;
+    right: 6px;
+  }
+
+  .merch-layout {
+    grid-template-columns: minmax(300px, 34%) minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .merch-carousel-row .product {
+    flex-basis: var(--merch-card-width, 1px);
+  }
+}
+
+/* Phones and narrow tablets */
+@media (max-width: 767px) {
+  :root {
+    --site-gutter: 10px;
+  }
+
+  html {
+    scroll-padding-top: 65px;
+  }
+
+  .header {
+    height: 65px;
+    padding: 0;
+  }
+
+  .header-inner {
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .logo {
+    width: 76px;
+    flex: 0 0 76px;
+  }
+
+  .logo span {
+    font-size: 17px;
+  }
+
+  .logo strong {
+    font-size: 23px;
+  }
+
+  .nav {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 65px;
+    gap: 18px;
+    padding-right: 4px;
+  }
+
+  .nav a {
+    font-size: 11px;
+    flex: 0 0 auto;
+  }
+
+  .nav a.active:after {
+    bottom: 10px;
+  }
+
+  .header-actions {
+    flex: 0 0 auto;
+    gap: 4px;
+  }
+
+  .search {
+    width: 30px;
+    font-size: 26px;
+  }
+
+  .header-actions .btn {
+    display: none;
+  }
+
+  .hero {
+    height: 470px;
+    margin-top: 6px;
+    margin-bottom: 14px;
+    border-radius: 12px;
+  }
+
+  .slide > img {
+    object-position: center center;
+  }
+
+  .hero-copy {
+    left: 20px;
+    right: 20px;
+    top: 78px;
+    max-width: none;
+  }
+
+  .film-title.movie-logo {
+    width: min(330px, 88vw);
+    height: 82px;
+  }
+
+  .film-title.movie-logo img {
+    max-height: 82px;
+  }
+
+  .film-tag {
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-top: 10px;
+  }
+
+  .tagline {
+    max-width: 100%;
+    font-size: 10px;
+    letter-spacing: 1.2px;
+    height: auto;
+    min-height: 22px;
+    margin: 8px 0;
+  }
+
+  .metadata {
+    gap: 7px;
+    font-size: 10px;
+    flex-wrap: wrap;
+  }
+
+  .metadata em {
+    height: 13px;
+  }
+
+  .metadata b {
+    padding: 4px 6px;
+  }
+
+  .hero-buttons {
+    margin-top: 17px;
+  }
+
+  .large {
+    height: 43px;
+    padding: 0 18px;
+    font-size: 13px;
+  }
+
+  .slider-arrow {
+    width: 32px;
+    height: 44px;
+    font-size: 38px;
+  }
+
+  .prev { left: 3px; }
+  .next { right: 3px; }
+
+  .hero .indicators {
+    right: 14px;
+    bottom: 13px;
+  }
+
+  .apps {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .app {
+    min-height: 315px;
+    height: auto;
+    padding: 18px 18px 135px;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .app > img {
+    width: 82px;
+    height: 82px;
+  }
+
+  .app-content {
+    min-width: 0;
+    padding-top: 2px;
+  }
+
+  .app label {
+    font-size: 10px;
+  }
+
+  .app h2 {
+    font-size: 17px;
+    line-height: 1.2;
+    margin: 7px 0;
+  }
+
+  .app p {
+    font-size: 10px;
+    line-height: 1.45;
+  }
+
+  .store {
+    padding: 5px 10px;
+    margin-top: 8px;
+  }
+
+  .store strong {
+    font-size: 14px;
+  }
+
+  .app-mockup-stage {
+    width: 205px;
+    height: 190px;
+    right: 4px;
+    bottom: -14px;
+  }
+
+  .merch {
+    margin-bottom: 14px;
+    padding: 12px;
+    border-radius: 11px;
+  }
+
+  .merch .section-title {
+    height: auto;
+    min-height: 30px;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .merch .section-title h2 {
+    font-size: 18px;
+  }
+
+  .merch .section-title a {
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .merch-layout {
+    display: block;
+  }
+
+  .feature-product {
+    width: 100%;
+    height: 285px !important;
+    margin-bottom: 12px;
+    padding: 13px 15px 14px !important;
+  }
+
+  .feature-product .feature-copy h2 {
+    font-size: 18px !important;
+    line-height: 1.05 !important;
+  }
+
+  .feature-product .feature-copy p {
+    font-size: 10px !important;
+  }
+
+  .feature-product > img {
+    width: 72% !important;
+    transform: scale(1.04);
+  }
+
+  .feature-product:hover > img {
+    transform: scale(1.08) !important;
+  }
+
+  .feature-product .discount-timer {
+    margin: 5px auto 5px;
+  }
+
+  .feature-product .discount-timer-label {
+    font-size: 8px;
+  }
+
+  .feature-product .discount-timer-value {
+    font-size: 18px;
+  }
+
+  .feature-product .feature-shop-btn {
+    height: 32px;
+    font-size: 11px;
+    padding: 0 13px;
+  }
+
+  .merch-products-carousel {
+    gap: 10px;
+    width: 100%;
+  }
+
+  .merch-carousel-row {
+    height: 185px;
+    width: 100%;
+  }
+
+  .merch-carousel-row .products-viewport {
+    width: 100%;
+    border-radius: 7px;
+  }
+
+  .merch-carousel-row .product {
+    flex: 0 0 150px;
+    width: 150px;
+    height: 175px;
+    padding: 7px;
+  }
+
+  .merch-carousel-row .product img {
+    height: 108px;
+  }
+
+  .merch-carousel-row .product h3 {
+    font-size: 10px;
+    margin: 7px 0 2px;
+  }
+
+  .merch-carousel-row .product p {
+    font-size: 10px;
+  }
+
+  .merch-carousel-row .merch-arrow {
+    width: 32px;
+    height: 32px;
+    font-size: 23px;
+    line-height: 25px;
+  }
+
+  .merch-carousel-row .merch-prev {
+    left: 7px !important;
+  }
+
+  .merch-carousel-row .merch-next {
+    right: 7px !important;
+  }
+
+  .benefits {
+    grid-template-columns: 1fr 1fr;
+    padding: 14px 8px;
+  }
+
+  .benefits div {
+    min-width: 0;
+    gap: 8px;
+    padding: 10px 7px;
+  }
+
+  .benefit-icon {
+    width: 35px;
+    height: 35px;
+    flex: 0 0 35px;
+    font-size: 14px;
+  }
+
+  .benefits strong {
+    font-size: 18px;
+  }
+
+  .benefits p {
+    font-size: 9px;
+    margin: 5px 0 0;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 25px 18px;
+    padding: 28px 18px;
+  }
+
+  .footer-grid > div:first-child,
+  .footer-grid > div:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .footer-grid h4 {
+    margin-bottom: 12px;
+  }
+
+  .footer-grid a:not(.logo) {
+    font-size: 11px;
+    margin-bottom: 9px;
+  }
+
+  .footer-grid p {
+    font-size: 11px;
+  }
+
+  .footer-bottom {
+    padding: 15px 18px;
+    font-size: 9px;
+    text-align: center;
+    align-items: center;
+  }
+}
+
+/* Very small phones */
+@media (max-width: 390px) {
+  .header-inner {
+    gap: 7px;
+  }
+
+  .logo {
+    width: 68px;
+    flex-basis: 68px;
+  }
+
+  .logo span { font-size: 15px; }
+  .logo strong { font-size: 21px; }
+
+  .nav {
+    gap: 14px;
+  }
+
+  .nav a {
+    font-size: 10px;
+  }
+
+  .hero {
+    height: 445px;
+  }
+
+  .hero-copy {
+    left: 17px;
+    right: 17px;
+    top: 70px;
+  }
+
+  .film-title.movie-logo {
+    width: 280px;
+    height: 70px;
+  }
+
+  .film-title.movie-logo img {
+    max-height: 70px;
+  }
+
+  .metadata {
+    gap: 5px;
+    font-size: 9px;
+  }
+
+  .metadata b {
+    padding: 3px 5px;
+  }
+
+  .hero-buttons .trailer {
+    height: 40px;
+    padding: 0 14px;
+    font-size: 12px;
+  }
+
+  .app {
+    min-height: 300px;
+    padding-bottom: 125px;
+  }
+
+  .app > img {
+    width: 72px;
+    height: 72px;
+  }
+
+  .app h2 {
+    font-size: 15px;
+  }
+
+  .app-mockup-stage {
+    width: 185px;
+    height: 175px;
+  }
+
+  .feature-product {
+    height: 275px !important;
+  }
+
+  .feature-product .feature-copy h2 {
+    font-size: 16px !important;
+  }
+
+  .feature-product .feature-copy p {
+    font-size: 9px !important;
+  }
+
+  .merch-carousel-row .product {
+    flex-basis: 138px;
+    width: 138px;
+  }
+
+  .merch-carousel-row .product img {
+    height: 100px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Landscape phones: preserve a compact hero without forcing horizontal scroll. */
+@media (max-width: 900px) and (orientation: landscape) {
+  .hero {
+    height: 430px;
+  }
+
+  .hero-copy {
+    top: 65px;
+  }
+
+  .apps {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .app {
+    min-height: 260px;
+    padding-bottom: 95px;
+  }
+
+  .app-mockup-stage {
+    width: 180px;
+    height: 170px;
+  }
+}
+
+
+/* =========================================================
+   MOBILE NAVIGATION — HAMBURGER MENU
+   ========================================================= */
+
+.mobile-menu-toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+  position: relative;
+  z-index: 1001;
+}
+
+.mobile-menu-toggle span {
+  display: block;
+  width: 23px;
+  height: 2px;
+  border-radius: 2px;
+  background: #ce001b;
+  transition:
+    transform 220ms ease,
+    opacity 180ms ease;
+}
+
+@media (max-width: 768px) {
+  .header {
+    z-index: 100000;
+  }
+
+  .mobile-menu-toggle {
+    display: inline-flex;
+    color: #ce001b;
+    z-index: 10002;
+  }
+
+  /*
+   * Mobile navigation:
+   * The existing navigation becomes a foreground side panel.
+   * It stays in the DOM while closed so the opening/closing motion
+   * can be smoothly animated instead of appearing/disappearing.
+   */
+  .nav#mainNavigation {
+    display: flex;
+    position: fixed;
+    top: 78px;
+    left: 0;
+    right: auto;
+    width: min(330px, 82vw);
+    height: calc(100vh - 78px);
+    min-height: 0;
+    margin: 0;
+    padding: 30px 28px 40px;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    background: #050607;
+    border-left: 1px solid #252525;
+    border-radius: 0;
+    box-shadow: -18px 0 45px rgba(0, 0, 0, 0.45);
+    overflow-y: auto;
+    overflow-x: hidden;
+    z-index: 100000;
+
+    transform: translate3d(-100%, 0, 0);
+    visibility: hidden;
+    pointer-events: none;
+    opacity: 0;
+    transition:
+      transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 240ms ease,
+      visibility 0s linear 380ms;
+  }
+
+  .nav#mainNavigation.mobile-open {
+    transform: translate3d(0, 0, 0);
+    visibility: visible;
+    pointer-events: auto;
+    opacity: 1;
+    transition:
+      transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 240ms ease,
+      visibility 0s linear 0s;
+  }
+
+  .nav#mainNavigation a {
+    display: flex;
+    width: 100%;
+    min-height: 52px;
+    height: auto;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 10px 0;
+    border-radius: 0;
+    color: #ce001b;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    border-bottom: 1px solid rgba(206, 0, 27, 0.12);
+    transition:
+      color 180ms ease,
+      padding-left 180ms ease,
+      background 180ms ease;
+  }
+
+  .nav#mainNavigation a:last-child {
+    border-bottom: 0;
+  }
+
+  /* Mobile menu: no active/hover underline. Hover changes text to white. */
+  .nav#mainNavigation a::after,
+  .nav#mainNavigation a.active::after,
+  .nav#mainNavigation a:hover::after,
+  .nav#mainNavigation a:focus-visible::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  .nav#mainNavigation a:hover,
+  .nav#mainNavigation a:focus-visible,
+  .nav#mainNavigation a.active:hover,
+  .nav#mainNavigation a.active:focus-visible {
+    color: #ffffff !important;
+    background: transparent;
+    padding-left: 10px;
+    text-decoration: none !important;
+  }
+
+  .nav#mainNavigation a.active {
+    color: #ce001b;
+    background: transparent;
+    text-decoration: none !important;
+  }
+
+  .mobile-menu-toggle[aria-expanded="true"] span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .mobile-menu-toggle[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .mobile-menu-toggle[aria-expanded="true"] span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+}
+
+@media (max-width: 480px) {
+  .nav#mainNavigation {
+    width: 84vw;
+    padding: 26px 24px 34px;
+  }
+
+  .nav#mainNavigation a {
+    min-height: 50px;
+    font-size: 15px;
+  }
+}
+
+/* =========================================================
+   FINAL MOBILE APP CARDS
+   Hide the large device mockups on phones and present the
+   Android / iOS cards as clean, centered download cards.
+   ========================================================= */
+@media (max-width: 767px) {
+  .apps {
+    width: calc(100% - 20px);
+    margin: 0 auto 16px;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .apps .app {
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    height: auto;
+    box-sizing: border-box;
+    padding: 22px 18px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    text-align: center;
+    border-radius: 14px;
+  }
+
+  /* The large Android/iOS phone artwork is desktop-only. */
+  .apps .app .app-mockup-stage,
+  .apps .app .app-mockup-stage .app-mockup,
+  .apps .app img.app-mockup {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  /* Keep the supplied app image/badge visible, but scale it cleanly. */
+  .apps .app > .app-store-badge {
+    display: block;
+    width: 78px;
+    height: 78px;
+    flex: 0 0 78px;
+    object-fit: contain;
+    margin: 0 auto 3px;
+  }
+
+  .apps .app-content {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .apps .app label {
+    font-size: 10px;
+    line-height: 1.2;
+    letter-spacing: 1.8px;
+    margin: 0 0 7px;
+  }
+
+  .apps .app h2 {
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto 8px;
+    font-size: 20px;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  .apps .app p {
+    width: 100%;
+    max-width: 310px;
+    margin: 0 auto;
+    font-size: 11px;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .apps .app .store {
+    margin: 13px auto 0;
+    min-width: 158px;
+    min-height: 42px;
+    justify-content: center;
+    padding: 6px 14px;
+    border-radius: 7px;
+    font-size: 18px;
+  }
+
+  .apps .app .store-icon {
+    width: 21px;
+    height: 21px;
+    flex-basis: 21px;
+  }
+
+  .apps .app .store span {
+    text-align: left;
+  }
+
+  .apps .app .store strong {
+    font-size: 14px;
+    line-height: 1.1;
+  }
+
+  /* Keep the existing Android green / iOS blue visual identity. */
+  .apps .app.android {
+    background: radial-gradient(circle at 50% 0%, rgba(49, 126, 48, 0.24), #09100a 68%);
+  }
+
+  .apps .app.ios {
+    background: radial-gradient(circle at 50% 0%, rgba(38, 118, 216, 0.25), #090d15 68%);
+  }
+}
+
+@media (max-width: 390px) {
+  .apps {
+    width: calc(100% - 16px);
+    gap: 12px;
+  }
+
+  .apps .app {
+    padding: 19px 14px 21px;
+  }
+
+  .apps .app > .app-store-badge {
+    width: 70px;
+    height: 70px;
+    flex-basis: 70px;
+  }
+
+  .apps .app h2 {
+    font-size: 18px;
+  }
+
+  .apps .app p {
+    font-size: 10.5px;
+  }
+}
+
+/* =========================================================
+   MOBILE BENEFITS — CLEAN 2 x 2 STAT GRID
+   ========================================================= */
+@media (max-width: 600px) {
+  .benefits {
+    width: calc(100% - 20px) !important;
+    margin: 12px auto 0 !important;
+    padding: 10px 0 !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 0 !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.10) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10) !important;
+    background: linear-gradient(180deg, rgba(255,255,255,0.018), rgba(255,255,255,0.006));
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .benefits .benefit-stat {
+    position: relative;
+    min-width: 0 !important;
+    min-height: 82px;
+    padding: 14px 10px !important;
+    gap: 10px !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  }
+
+  .benefits .benefit-stat:nth-child(2n) {
+    border-right: 0 !important;
+  }
+
+  .benefits .benefit-stat:nth-child(n+3) {
+    border-bottom: 0 !important;
+  }
+
+  .benefits .benefit-icon {
+    width: 38px !important;
+    height: 38px !important;
+    flex: 0 0 38px !important;
+    font-size: 15px !important;
+    border-color: rgba(255, 255, 255, 0.28) !important;
+    background: rgba(255, 255, 255, 0.015);
+  }
+
+  .benefits .benefit-stat > div {
+    min-width: 0 !important;
+    flex: 1 1 auto;
+  }
+
+  .benefits .benefit-stat .counter {
+    font-size: 21px !important;
+    line-height: 1 !important;
+    margin: 0 0 5px !important;
+    letter-spacing: -0.3px;
+  }
+
+  .benefits .benefit-stat p {
+    margin: 0 !important;
+    font-size: 9.5px !important;
+    line-height: 1.35 !important;
+    color: rgba(255, 255, 255, 0.82) !important;
+    max-width: 130px;
+  }
+}
+
+@media (max-width: 390px) {
+  .benefits {
+    width: calc(100% - 14px) !important;
+    margin-top: 10px !important;
+    padding: 7px 0 !important;
+  }
+
+  .benefits .benefit-stat {
+    min-height: 76px;
+    padding: 11px 8px !important;
+    gap: 8px !important;
+  }
+
+  .benefits .benefit-icon {
+    width: 34px !important;
+    height: 34px !important;
+    flex-basis: 34px !important;
+    font-size: 13px !important;
+  }
+
+  .benefits .benefit-stat .counter {
+    font-size: 19px !important;
+  }
+
+  .benefits .benefit-stat p {
+    font-size: 8.5px !important;
+  }
+}
+
+/* =========================================================
+   MOBILE HERO ARTWORK
+   Dedicated portrait artwork is supplied through <picture>.
+   Desktop artwork and carousel behavior remain unchanged.
+   ========================================================= */
+.slide > picture {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.slide > picture > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+@media (max-width: 600px) {
+  .slide > picture > img {
+    object-position: center center;
+  }
+}
+
+/* Keep the existing cinematic zoom on the new dedicated mobile artwork. */
+.slide.active > picture > img {
+  animation: sirasaHeroZoom 5s ease-out forwards;
+  transform-origin: center center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide.active > picture > img {
+    animation: none !important;
+  }
+}
